@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workout Logging - Leg Day</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#b7b5b4",
+                    "surface": "#121414",
+                    "primary-fixed-dim": "#ffb4ac",
+                    "error": "#ffb4ab",
+                    "on-primary": "#690006",
+                    "inverse-on-surface": "#2f3131",
+                    "surface-container-highest": "#333535",
+                    "on-error": "#690005",
+                    "secondary": "#c8c6c5",
+                    "on-tertiary": "#313030",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "tertiary-fixed": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "outline": "#ae8883",
+                    "primary": "#ffb4ac",
+                    "primary-fixed": "#ffdad6",
+                    "surface-container-lowest": "#0c0f0f",
+                    "primary-container": "#e31b23",
+                    "tertiary": "#c8c6c5",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#37393a",
+                    "on-secondary-fixed": "#1b1b1c",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-surface-variant": "#e7bdb8",
+                    "inverse-surface": "#e2e2e2",
+                    "surface-dim": "#121414",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "background": "#121414",
+                    "on-background": "#e2e2e2",
+                    "on-tertiary-fixed-variant": "#474646",
+                    "secondary-container": "#474746",
+                    "on-primary-fixed": "#410002",
+                    "surface-container-high": "#282a2b",
+                    "on-secondary": "#303030",
+                    "surface-container-low": "#1a1c1c",
+                    "on-surface": "#e2e2e2",
+                    "surface-container": "#1e2020",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary-container": "#747373",
+                    "surface-tint": "#ffb4ac",
+                    "inverse-primary": "#c00015",
+                    "on-primary-fixed-variant": "#93000d",
+                    "outline-variant": "#5d3f3c",
+                    "on-tertiary-container": "#fdfaf9",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "surface-variant": "#333535",
+                    "on-primary-container": "#fff9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "20px",
+                    "stack-sm": "12px",
+                    "stack-lg": "40px",
+                    "stack-md": "24px",
+                    "base": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Montserrat"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Montserrat"
+                    ],
+                    "headline-lg-mobile": [
+                            "Montserrat"
+                    ],
+                    "label-lg": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-xl": [
+                            "Montserrat"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "34px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom input styles for the dark theme */
+        .workout-input {
+            background-color: theme('colors.surface-container-high');
+            border: 1px solid theme('colors.surface-container-highest');
+            color: theme('colors.on-surface');
+        }
+        .workout-input:focus {
+            border-color: theme('colors.primary-container');
+            outline: none;
+            box-shadow: 0 0 8px rgba(227, 27, 35, 0.2);
+        }
+        .glass-card {
+            background: rgba(30, 32, 32, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .completed-set {
+            background-color: rgba(227, 27, 35, 0.1);
+            border-color: rgba(227, 27, 35, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col pb-safe">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-container-padding h-16 w-full">
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-150 flex items-center justify-center w-10 h-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-primary italic">NEXT LEVEL</h1>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-150 flex items-center justify-center w-10 h-10">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-container-padding flex flex-col gap-stack-md max-w-3xl mx-auto w-full">
+<!-- Workout Header & Timer -->
+<div class="glass-card rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Background Image overlay -->
+<div class="absolute inset-0 z-0 opacity-20">
+<div class="bg-cover bg-center w-full h-full" data-alt="A dark, moody macro shot of a heavy barbell loaded with cast iron plates resting on a gym floor. The scene is illuminated by dramatic, high-contrast overhead lighting with a subtle red gel cast, creating deep shadows and emphasizing the textured grip of the bar. The background is blurred into darkness, suggesting an intense, focused training environment. Elite performance aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCO2QLJ0N4D66ml8ieSkdKsnxr-tN62wnGPhbGqAf6a0hIAS019XhSvwX06Qao8OUIZvReyLBQFgikS-0mrDSwA1r5JtGzaTBk-9YmEpP8mNyXetKVENEF8e7KBd5LO0kTmr4tIb4cIQ7Olx9WNGPMBFbSkU93m9n8DB8QWW8kDn80twOpHWgCU0iJJDwowS6phSiELre2n_MIWPck-SQHvT7GWYWcRZn_QWpGXtM-ELArNGQuZic__-g')"></div>
+</div>
+<div class="relative z-10 text-center w-full">
+<div class="inline-flex items-center gap-2 bg-surface-container/80 px-4 py-1.5 rounded-full mb-4 border border-white/5">
+<span class="material-symbols-outlined text-primary text-sm">timer</span>
+<span class="font-headline-md text-headline-md text-on-surface font-mono tracking-wider" id="workout-timer">45:12</span>
+</div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-tight">Leg Day</h2>
+<div class="flex items-center justify-center gap-2 mt-2">
+<span class="bg-white/10 text-white/90 font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider">Advanced</span>
+<span class="bg-white/10 text-white/90 font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider">Strength</span>
+</div>
+</div>
+</div>
+<!-- Exercise 1: Barbell Squat -->
+<div class="glass-card rounded-xl p-4 md:p-6 flex flex-col gap-stack-sm">
+<div class="flex justify-between items-start mb-2 border-b border-white/5 pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Barbell Squat</h3>
+<p class="font-body-md text-body-md text-on-secondary-container">Target: 4 Sets x 8-10 Reps</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</button>
+</div>
+<!-- Headers -->
+<div class="grid grid-cols-[1fr_2fr_2fr_1fr] gap-2 px-2 py-1 font-label-sm text-label-sm text-on-secondary-container uppercase tracking-wider">
+<div class="text-center">Set</div>
+<div class="text-center">LBS</div>
+<div class="text-center">Reps</div>
+<div class="text-center"><span class="material-symbols-outlined text-[16px]">check</span></div>
+</div>
+<!-- Sets -->
+<div class="flex flex-col gap-2">
+<!-- Set 1 (Completed) -->
+<div class="grid grid-cols-[1fr_2fr_2fr_1fr] gap-2 items-center p-2 rounded-lg completed-set transition-all">
+<div class="text-center font-label-lg text-label-lg text-on-surface font-bold">1</div>
+<div>
+<input class="workout-input w-full h-12 rounded-lg text-center font-body-lg text-body-lg" placeholder="--" type="number" value="225"/>
+</div>
+<div>
+<input class="workout-input w-full h-12 rounded-lg text-center font-body-lg text-body-lg" placeholder="--" type="number" value="10"/>
+</div>
+<div class="flex justify-center">
+<button class="w-10 h-10 rounded-lg bg-primary-container text-white flex items-center justify-center shadow-[0_0_12px_rgba(227,27,35,0.4)]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</button>
+</div>
+</div>
+<!-- Set 2 -->
+<div class="grid grid-cols-[1fr_2fr_2fr_1fr] gap-2 items-center p-2 rounded-lg bg-surface-container/50 border border-transparent transition-all">
+<div class="text-center font-label-lg text-label-lg text-on-surface font-bold">2</div>
+<div>
+<input class="workout-input w-full h-12 rounded-lg text-center font-body-lg text-body-lg" placeholder="--" type="number" value="245"/>
+</div>
+<div>
+<input class="workout-input w-full h-12 rounded-lg text-center font-body-lg text-body-lg" placeholder="--" type="number" value="8"/>
+</div>
+<div class="flex justify-center">
+<button class="w-10 h-10 rounded-lg bg-surface-container-high border border-white/10 text-on-surface-variant flex items-center justify-center hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+</div>
+</div>
+</div>
+<button class="mt-2 w-full py-3 rounded-lg border border-dashed border-white/20 text-on-secondary-container font-label-lg text-label-lg uppercase tracking-wider hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Set
+            </button>
+</div>
+<!-- Exercise 2: Romanian Deadlift -->
+<div class="glass-card rounded-xl p-4 md:p-6 flex flex-col gap-stack-sm">
+<div class="flex justify-between items-start mb-2 border-b border-white/5 pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Romanian Deadlift</h3>
+<p class="font-body-md text-body-md text-on-secondary-container">Target: 3 Sets x 10-12 Reps</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</button>
+</div>
+<!-- Headers -->
+<div class="grid grid-cols-[1fr_2fr_2fr_1fr] gap-2 px-2 py-1 font-label-sm text-label-sm text-on-secondary-container uppercase tracking-wider">
+<div class="text-center">Set</div>
+<div class="text-center">LBS</div>
+<div class="text-center">Reps</div>
+<div class="text-center"><span class="material-symbols-outlined text-[16px]">check</span></div>
+</div>
+<!-- Sets -->
+<div class="flex flex-col gap-2">
+<!-- Set 1 -->
+<div class="grid grid-cols-[1fr_2fr_2fr_1fr] gap-2 items-center p-2 rounded-lg bg-surface-container/50 border border-transparent transition-all">
+<div class="text-center font-label-lg text-label-lg text-on-surface font-bold">1</div>
+<div>
+<input class="workout-input w-full h-12 rounded-lg text-center font-body-lg text-body-lg opacity-60 focus:opacity-100" placeholder="185" type="number"/>
+</div>
+<div>
+<input class="workout-input w-full h-12 rounded-lg text-center font-body-lg text-body-lg opacity-60 focus:opacity-100" placeholder="12" type="number"/>
+</div>
+<div class="flex justify-center">
+<button class="w-10 h-10 rounded-lg bg-surface-container-high border border-white/10 text-on-surface-variant flex items-center justify-center hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+</div>
+</div>
+</div>
+<button class="mt-2 w-full py-3 rounded-lg border border-dashed border-white/20 text-on-secondary-container font-label-lg text-label-lg uppercase tracking-wider hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Set
+            </button>
+</div>
+<!-- Add Exercise Button -->
+<button class="w-full py-4 rounded-xl glass-card text-on-surface font-label-lg text-label-lg uppercase tracking-wider hover:bg-white/5 transition-colors flex items-center justify-center gap-2 border-primary/30 text-primary">
+<span class="material-symbols-outlined">add_circle</span>
+            Add Exercise
+        </button>
+</main>
+<!-- Floating Action Button (Complete Workout) -->
+<div class="fixed bottom-24 left-0 w-full px-container-padding flex justify-center z-40">
+<button class="w-full max-w-md bg-primary-container text-white font-label-lg text-label-lg uppercase tracking-widest py-4 rounded-full shadow-[0_8px_32px_rgba(227,27,35,0.4)] hover:bg-primary-container/90 active:scale-95 transition-all duration-200 font-bold flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">done_all</span>
+            Finish Workout
+        </button>
+</div>
+<!-- BottomNavBar (Suppressed for focused workout session, but included per prompt instructions for 'Workouts' intent, though arguably it could be hidden. We will render it to satisfy the JSON requirement, but dim it to emphasize the canvas) -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-2xl border-t border-white/10 shadow-[0_-4px_16px_rgba(227,27,35,0.1)] flex justify-around items-center h-20 px-4 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-60 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Active Tab: Workouts -->
+<a class="flex flex-col items-center justify-center text-primary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full hover:text-primary transition-colors active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">exercise</span>
+<span class="font-label-sm text-label-sm">Workouts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-60 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-label-sm text-label-sm">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-60 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple timer logic for demonstration
+        let seconds = 45 * 60 + 12; // Start at 45:12
+        const timerDisplay = document.getElementById('workout-timer');
+        
+        setInterval(() => {
+            seconds++;
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            timerDisplay.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body></html>
